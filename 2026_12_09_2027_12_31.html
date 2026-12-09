@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日酸度爆表手撕日曆 (2026/12/09 - 2027/12/31)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #fcf9f2;
+      --paper-edge: #efe9dc;
+      --ink-dark: #262320;
+      --ink-muted: #6e675f;
+      --crimson: #b8332a;
+      --crimson-light: #f8e9e8;
+      --desk-bg: #e7e1d5;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--desk-bg);
+      background-image:
+        radial-gradient(rgba(38, 35, 32, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(38, 35, 32, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 復古手撕日曆頂部裝訂頭與鋸齒線 */
+    .calendar-binding {
+      background: linear-gradient(180deg, #9f2921 0%, #b8332a 60%, #8e221b 100%);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.25), 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    .brass-rivet {
+      background: radial-gradient(circle at 35% 35%, #f5df9c, #c59b38 65%, #7d5d16 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.6);
+    }
+
+    .perforation-line {
+      height: 12px;
+      background-image: radial-gradient(circle at 6px 6px, var(--desk-bg) 3.5px, transparent 4px);
+      background-size: 14px 12px;
+      background-repeat: repeat-x;
+    }
+
+    /* 紙張質感與層疊厚度 */
+    .paper-card {
+      background-color: var(--paper-bg);
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(244,237,223,0.4));
+      box-shadow:
+        0 1px 1px rgba(0,0,0,0.08),
+        0 4px 0 -1px #f3ede0,
+        0 5px 1px -1px rgba(0,0,0,0.08),
+        0 8px 0 -2px #eae2d2,
+        0 9px 1px -2px rgba(0,0,0,0.08),
+        0 18px 32px rgba(38, 35, 32, 0.16);
+    }
+
+    /* 復古印章效果 */
+    .roast-stamp {
+      border: 2px solid #b8332a;
+      color: #b8332a;
+      transform: rotate(-8deg);
+      box-shadow: inset 0 0 0 1px rgba(184, 51, 42, 0.25);
+    }
+
+    /* 撕頁動畫 */
+    @keyframes tearOffAnim {
+      0% {
+        transform: rotate(0deg) translateY(0) scale(1);
+        opacity: 1;
+      }
+      30% {
+        transform: rotate(-3deg) translateY(14px) scale(0.99);
+        opacity: 0.95;
+      }
+      100% {
+        transform: rotate(-14deg) translateY(140px) translateX(-40px) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    @keyframes prevFlipAnim {
+      0% {
+        transform: translateY(-25px) scale(0.97);
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .anim-tear-off {
+      animation: tearOffAnim 0.42s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+      pointer-events: none;
+    }
+
+    .anim-prev-in {
+      animation: prevFlipAnim 0.3s ease-out forwards;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7beb0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a89e8e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-800 selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-3">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#fcf9f2]/90 backdrop-blur-sm border border-[#dfd7c8] rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#b8332a] text-[#fcf9f2] flex items-center justify-center font-serif-tc font-black text-xl shadow-inner shrink-0">
+          酸
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-tc font-bold text-lg sm:text-xl tracking-wide text-[#262320]">
+              每日酸度爆表手撕日曆
+            </h1>
+            <span class="px-2 py-0.5 rounded-md bg-[#b8332a] text-[#fcf9f2] text-[10px] font-bold tracking-wider">高級黑特仕版</span>
+          </div>
+          <p class="text-xs text-[#6e675f]">2026/12/09 – 2027/12/31｜職場演戲與審美災難觀察日記</p>
+        </div>
+      </div>
+
+      <!-- 模式切換與功能按鈕 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-[#ede6d8] p-1 border border-[#dcd3c2]">
+          <button id="btnViewDaily" onclick="switchView('daily')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-[#262320] text-[#fcf9f2] shadow-sm">
+            手撕日曆
+          </button>
+          <button id="btnViewMonth" onclick="switchView('month')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-[#5c554d] hover:text-[#262320]">
+            月曆總覽
+          </button>
+        </div>
+
+        <button onclick="openSearchModal()" class="px-3 py-2 rounded-xl bg-[#f5efe4] hover:bg-[#ebe2d3] border border-[#dcd3c2] text-xs sm:text-sm font-medium text-[#262320] flex items-center gap-1.5 transition" title="搜尋毒舌語錄">
+          <svg class="w-4 h-4 text-[#6e675f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <span>搜尋</span>
+        </button>
+
+        <button onclick="openFavModal()" class="px-3 py-2 rounded-xl bg-[#f5efe4] hover:bg-[#ebe2d3] border border-[#dcd3c2] text-xs sm:text-sm font-medium text-[#262320] flex items-center gap-1.5 transition" title="毒舌收藏冊">
+          <svg class="w-4 h-4 text-[#b8332a]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span>收藏冊</span>
+          <span id="favCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-[#b8332a] text-white font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-3 flex flex-col items-center justify-center">
+
+    <!-- ==================== 視圖一：每日手撕日曆 ==================== -->
+    <section id="dailyView" class="w-full flex flex-col items-center">
+
+      <!-- 快速日期導航條 -->
+      <div class="w-full max-w-md mb-4 flex flex-wrap items-center justify-between gap-2 bg-[#fcf9f2]/80 border border-[#dfd7c8] rounded-2xl px-3 py-2 text-xs">
+        <button onclick="jumpToToday()" class="px-2.5 py-1.5 rounded-xl bg-[#b8332a] hover:bg-[#9c2820] text-white font-medium transition shadow-sm">
+          回到今天
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <label for="datePicker" class="text-[#6e675f] hidden sm:inline">跳轉：</label>
+          <input id="datePicker" type="date" min="2026-12-09" max="2027-12-31" value="2026-12-09"
+            onchange="handleDateInput(this.value)"
+            class="bg-[#f4eee2] border border-[#d6ccb9] rounded-xl px-2.5 py-1 text-[#262320] font-medium focus:outline-none focus:border-[#b8332a]" />
+        </div>
+
+        <button onclick="jumpToRandom()" class="px-2.5 py-1.5 rounded-xl bg-[#ede6d8] hover:bg-[#e1d8c7] text-[#262320] font-medium transition flex items-center gap-1">
+          <span>🎲 隨機抽酸</span>
+        </button>
+      </div>
+
+      <!-- 日曆本體外框 -->
+      <div class="relative w-full max-w-md">
+        <!-- 頂部紅色裝訂頭（固定不動） -->
+        <div class="calendar-binding rounded-t-2xl px-6 py-3.5 flex items-center justify-between relative z-20">
+          <div class="brass-rivet w-3.5 h-3.5 rounded-full"></div>
+          <div class="text-center">
+            <span class="text-[#fcf9f2]/95 text-xs tracking-[0.22em] font-bold uppercase">PASSIVE-AGGRESSIVE CALENDAR</span>
+          </div>
+          <div class="brass-rivet w-3.5 h-3.5 rounded-full"></div>
+        </div>
+
+        <!-- 紙張堆疊容器 -->
+        <div class="relative">
+          <!-- 底層預覽卡片（撕開上層時露出的下一天） -->
+          <div id="underCard" class="paper-card rounded-b-3xl border-x border-b border-[#dfd7c8] overflow-hidden select-none">
+            <div class="perforation-line"></div>
+            <div id="underCardContent" class="p-6 sm:p-7"></div>
+          </div>
+
+          <!-- 當前顯示的主日曆頁 -->
+          <div id="activeCard" class="paper-card rounded-b-3xl border-x border-b border-[#dfd7c8] overflow-hidden absolute inset-0 z-10 flex flex-col justify-between">
+            <div>
+              <div class="perforation-line"></div>
+              <div id="activeCardContent" class="p-6 sm:p-7"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操控按鈕列（置於日曆卡片外） -->
+      <div class="w-full max-w-md mt-6 flex flex-col gap-3">
+        <!-- 翻頁主按鈕 -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btnPrevDay" onclick="prevDay()"
+            class="py-3 px-4 rounded-2xl bg-[#fcf9f2] hover:bg-[#f2ece0] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none border border-[#d6ccb9] text-[#262320] font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>← 上一天</span>
+          </button>
+          <button id="btnNextDay" onclick="nextDay(true)"
+            class="py-3 px-4 rounded-2xl bg-[#b8332a] hover:bg-[#9f2921] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none text-[#fcf9f2] font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+            <span>撕下這頁 →</span>
+          </button>
+        </div>
+
+        <!-- 次要功能列：收藏、複製、下載圖卡 -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button id="btnToggleFav" onclick="toggleCurrentFavorite()"
+            class="py-2.5 px-3 rounded-2xl bg-[#fcf9f2] hover:bg-[#f5efe4] border border-[#dcd3c2] text-xs sm:text-sm font-medium text-[#262320] transition flex items-center justify-center gap-1.5 shadow-sm">
+            <span id="favHeartIcon">🤍</span>
+            <span id="favBtnText">收藏語錄</span>
+          </button>
+
+          <button onclick="copyCurrentQuote()"
+            class="py-2.5 px-3 rounded-2xl bg-[#fcf9f2] hover:bg-[#f5efe4] border border-[#dcd3c2] text-xs sm:text-sm font-medium text-[#262320] transition flex items-center justify-center gap-1.5 shadow-sm">
+            <span>📋</span>
+            <span>複製文字</span>
+          </button>
+
+          <button onclick="downloadCalendarCard()"
+            class="py-2.5 px-3 rounded-2xl bg-[#fcf9f2] hover:bg-[#f5efe4] border border-[#dcd3c2] text-xs sm:text-sm font-medium text-[#262320] transition flex items-center justify-center gap-1.5 shadow-sm">
+            <span>🖼️</span>
+            <span>下載圖卡</span>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-[#7a7269] mt-0.5">
+          對號入座請自行照鏡子 · 支援鍵盤 <kbd class="px-1.5 py-0.5 bg-[#fcf9f2] border border-[#d6ccb9] rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#fcf9f2] border border-[#d6ccb9] rounded text-[11px]">→</kbd> 快速翻頁
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖二：月曆總覽模式 ==================== -->
+    <section id="monthView" class="hidden w-full max-w-4xl">
+      <div class="bg-[#fcf9f2] border border-[#dcd3c2] rounded-3xl p-4 sm:p-6 shadow-md">
+        <!-- 月份切換頭 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#e6dec8]">
+          <div class="flex items-center gap-2">
+            <button id="btnPrevMonth" onclick="changeMonth(-1)" class="p-2 rounded-xl bg-[#f2ece0] hover:bg-[#e5dccb] disabled:opacity-35 transition">
+              ◀
+            </button>
+            <h2 id="monthTitle" class="font-serif-tc font-bold text-xl sm:text-2xl text-[#262320] min-w-[160px] text-center">
+              2026年 12月
+            </h2>
+            <button id="btnNextMonth" onclick="changeMonth(1)" class="p-2 rounded-xl bg-[#f2ece0] hover:bg-[#e5dccb] disabled:opacity-35 transition">
+              ▶
+            </button>
+          </div>
+
+          <!-- 13 個月快速選擇下拉選單 -->
+          <div class="flex items-center gap-2">
+            <select id="monthSelect" onchange="selectMonthIndex(Number(this.value))"
+              class="bg-[#f4eee2] border border-[#d6ccb9] rounded-xl px-3 py-2 text-sm font-medium text-[#262320] focus:outline-none focus:border-[#b8332a]">
+            </select>
+            <button onclick="switchView('daily')" class="px-3 py-2 rounded-xl bg-[#262320] text-[#fcf9f2] text-xs sm:text-sm font-medium">
+              返回日曆頁
+            </button>
+          </div>
+        </div>
+
+        <!-- 星期標頭 -->
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-xs sm:text-sm font-bold mb-2">
+          <div class="py-1.5 text-[#b8332a]">日</div>
+          <div class="py-1.5 text-[#5c554d]">一</div>
+          <div class="py-1.5 text-[#5c554d]">二</div>
+          <div class="py-1.5 text-[#5c554d]">三</div>
+          <div class="py-1.5 text-[#5c554d]">四</div>
+          <div class="py-1.5 text-[#5c554d]">五</div>
+          <div class="py-1.5 text-[#b8332a]">六</div>
+        </div>
+
+        <!-- 日期格子 -->
+        <div id="monthGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+        <div class="mt-4 pt-3 border-t border-[#e6dec8] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e675f]">
+          <div class="flex items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#b8332a] inline-block"></span> 今日基準</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#ede6d8] border border-[#cbbba0] inline-block"></span> 已過期（不可點擊）</span>
+          </div>
+          <span>點擊任一有效日期即可查看當日毒舌語錄</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="w-full max-w-5xl mx-auto px-4 py-4 text-center text-xs text-[#7a7269]">
+    每日酸度爆表手撕日曆 · 獻給每一位奧斯卡影帝、流程守門員與螢光色系穿搭大師
+  </footer>
+
+  <!-- ==================== 搜尋幹話 Modal ==================== -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#fcf9f2] border border-[#dcd3c2] rounded-3xl w-full max-w-lg max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#e6dec8] flex items-center justify-between">
+        <h3 class="font-serif-tc font-bold text-lg text-[#262320]">🔍 搜尋 388 天陰陽怪氣語錄庫</h3>
+        <button onclick="closeSearchModal()" class="w-8 h-8 rounded-full hover:bg-[#ede6d8] flex items-center justify-center text-[#6e675f]">✕</button>
+      </div>
+      <div class="p-4 border-b border-[#e6dec8] bg-[#f7f2e7]">
+        <input id="searchInput" type="text" oninput="renderSearchResults(this.value)" placeholder="輸入關鍵字，例如：長官、程序、簡報、疊字、螢光、顆粒度、簽核..."
+          class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#d6ccb9] text-sm focus:outline-none focus:border-[#b8332a]" />
+      </div>
+      <div id="searchResults" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 收藏夾 Modal ==================== -->
+  <div id="favModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#fcf9f2] border border-[#dcd3c2] rounded-3xl w-full max-w-lg max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#e6dec8] flex items-center justify-between">
+        <h3 class="font-serif-tc font-bold text-lg text-[#262320]">❤️ 我的毒舌收藏冊</h3>
+        <button onclick="closeFavModal()" class="w-8 h-8 rounded-full hover:bg-[#ede6d8] flex items-center justify-center text-[#6e675f]">✕</button>
+      </div>
+      <div id="favListContainer" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示框 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toastText" class="px-4 py-2.5 rounded-2xl bg-[#262320] text-[#fcf9f2] text-sm font-medium shadow-xl">
+      已複製到剪貼簿
+    </div>
+  </div>
+
+  <!-- 隱藏的 Canvas 用於匯出日曆圖卡 -->
+  <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <script>
+    /**
+     * ============================================================================
+     * 每日酸度爆表手撕日曆核心資料庫與邏輯 (2026/12/09 ~ 2027/12/31，共 388 天)
+     * 四大主軸：
+     * 1. 很會演戲給長官看 (Performative Busyness & Bootlicking)
+     * 2. 做事複雜化 (Overcomplicating Everything)
+     * 3. 喜歡用程序卡別人 (Weaponizing Red Tape)
+     * 4. 品味不佳以為自己可愛 (Tacky Taste & Delusional Cuteness)
+     * ============================================================================
+     */
+
+    const START_DATE_STR = '2026-12-09';
+    const END_DATE_STR = '2027-12-31';
+
+    // 特定重要日期、職場考績/尾牙季與台灣節慶的專屬陰陽怪氣語錄 (YYYY-MM-DD)
+    const SPECIAL_DATES = {
+      '2026-12-09': {
+        tag: '開撕首日・職場觀察啟動',
+        quote: '長官一走進辦公室，你的演技就自動切換成奧斯卡影帝模式，可惜戲份全在演給上面看，實際產出跟你的存在感一樣薄弱。',
+        yi: '長官經過時大聲嘆氣揉太陽穴',
+        ji: '安靜把事情做完不發群組匯報'
+      },
+      '2026-12-12': {
+        tag: '雙十二・審美災難補貨日',
+        quote: '雙十二看你興奮地搶購高飽和度螢光毛衣配卡通大頭手機殼，真佩服你這份把公司當成馬戲團、還以為自己走日系可愛風的勇氣。',
+        yi: '購買死亡芭比粉配螢光綠單品',
+        ji: '聽信同事客套說的「好適合你喔」'
+      },
+      '2026-12-18': {
+        tag: '年終考績打分前夕',
+        quote: '平時問你進度永遠卡在「走程序、待對齊」，一到考績季，你的年度總結簡報寫得比史詩還壯烈，不知道的還以為公司沒你明天就倒閉。',
+        yi: '在凌晨 23:58 寄出年度成果報告',
+        ji: '誠實寫出自己今年只轉發了五十封信'
+      },
+      '2026-12-21': {
+        tag: '冬至・群組疊字災難日',
+        quote: '冬至吃湯圓而已，某些人硬要在工作群組打「大家要吃湯圓圓暖呼呼喔啾咪」，年紀都能當主管了還硬要裝可愛，看得同事腳趾直接抠出三室一廳。',
+        yi: '用新細明體正常打字溝通',
+        ji: '在公事群組使用波浪號與疊字裝萌'
+      },
+      '2026-12-24': {
+        tag: '平安夜・跨部門對齊秀',
+        quote: '平安夜大家趕著下班，偏偏有人要在下午五點半拉一場「節前顆粒度對齊會」，其實講了兩小時，重點不過是提醒大家他今晚也要加班演戲。',
+        yi: '準時關電腦、拒絕無效會議',
+        ji: '在五點半詢問「還有沒有要補充的」'
+      },
+      '2026-12-25': {
+        tag: '聖誕節・交換禮物災難',
+        quote: '交換禮物抽到你精心挑選的「超可愛螢光色醜娃娃」，聽你得意地說「是不是很像我」，全場沉默的那三秒，就是大家對你品味最禮貌的評價。',
+        yi: '送超商禮券這種體面又實用的東西',
+        ji: '把自己的審美災難強加在同事身上'
+      },
+      '2026-12-31': {
+        tag: '2026 跨年夜・年度演戲回顧',
+        quote: '2026 年最後一天了，回顧這一年你用程序卡掉的專案、把簡單小事膨脹成的四十頁簡報，以及在長官面前的精湛演技，明年金馬獎沒提名你真是遺珠。',
+        yi: '在家檢討今年製造了多少流程垃圾',
+        ji: '在跨年倒數前還在群組發工作截圖'
+      },
+      '2027-01-01': {
+        tag: '2027 元旦・新詞彙賦能日',
+        quote: '2027 新年第一天，某些人已經迫不及待要在開工簡報裡塞滿「底層邏輯、抓手、閉環、賦能」，彷彿不會講人話就能顯得自己特別有戰略高度。',
+        yi: '用小學三年級能聽懂的白話文溝通',
+        ji: '為了顯得專業而把三分鐘的事講成一小時'
+      },
+      '2027-01-15': {
+        tag: '尾牙前夕・拍馬屁熱身賽',
+        quote: '尾牙還沒開始，某些人就已經在練習敬酒詞與感動落淚的表情管理了，平時做事推三阻四，敬酒時衝得比誰都快。',
+        yi: '安靜吃菜、坐等抽獎',
+        ji: '衝上台搶麥克風替長官歌功頌德'
+      },
+      '2027-01-20': {
+        tag: '大寒・保暖穿搭車禍現場',
+        quote: '天氣一冷，辦公室的穿搭品味就集體雪崩，把五種不搭嘎的亮色系全往身上套，還對著鏡子撥瀏海裝無辜，這份自信建議申請專利。',
+        yi: '穿素色黑白灰保住同事的視網膜',
+        ji: '穿著豹紋配螢光粉在茶水間自拍'
+      },
+      '2027-02-05': {
+        tag: '小年夜・休假前卡關大賽',
+        quote: '放年假前最後一天下午，手裡握著簽核權的某些人特別興奮，硬要挑出字體大小差 0.5 的毛病退件，不讓別人晚半小時下班渾身不對勁。',
+        yi: '高抬貴手讓大家順利過年',
+        ji: '拿著雞毛當令箭在休假前夕退件'
+      },
+      '2027-02-06': {
+        tag: '農曆除夕・家族演技大考驗',
+        quote: '除夕夜在長輩面前乖巧懂事、搶著洗碗擦桌子，跟在公司長官面前搶著端茶倒水的樣子如出一轍，果然戲如人生，全靠演技撐場。',
+        yi: '專心吃烏魚子少演內心戲',
+        ji: '在親戚面前吹噓自己在公司有多核心'
+      },
+      '2027-02-07': {
+        tag: '大年初一・走春穿搭災難',
+        quote: '大年初一穿得像一顆移動的彩色聖誕樹出門走春，還自以為是全場最可愛的焦點，其實路人回頭看你純粹是因為眼睛被閃到了。',
+        yi: '低調拜年、少發精修過度自拍',
+        ji: '穿著死亡配色還硬要跟風景合照'
+      },
+      '2027-02-11': {
+        tag: '大年初五・開工演戲預備',
+        quote: '明天就要開工了，演技派同事今晚已經設好凌晨一點的定時發信，準備用一句「春節期間持續思考專案閉環」搶下開春第一波長官關注。',
+        yi: '好好睡覺養精蓄銳',
+        ji: '在初五半夜發工作群組破壞大家心情'
+      },
+      '2027-02-14': {
+        tag: '西洋情人節・裝可愛重災區',
+        quote: '情人節辦公室最恐怖的不是閃光彈，而是某些年過半百還硬要在社群發嘟嘴比愛心照，配上「人家永遠是小寶寶」的文字，殺傷力堪比生化武器。',
+        yi: '認清自己的實際年齡與氣質',
+        ji: '用嬰兒語跟疊字在公開版面撒嬌'
+      },
+      '2027-02-21': {
+        tag: '元宵節・花燈審美對決',
+        quote: '今晚去逛燈會千萬別穿你那件七彩霓虹外套，不然站在主燈旁邊，路人會分不清楚到底哪一座才是今年市政府請來的花燈。',
+        yi: '安靜吃湯圓賞花燈',
+        ji: '把簡報裡的紅配綠漸層藝術帶出門'
+      },
+      '2027-04-01': {
+        tag: '愚人節・日常即愚人',
+        quote: '愚人節對你來說其實沒什麼特別的，畢竟你每天在長官面前演的「我好忙、我好累、全靠我撐著」，早就比任何整人企劃都還要荒謬了。',
+        yi: '少說兩句場面話',
+        ji: '把你那套複雜化流程當成真本事'
+      },
+      '2027-04-04': {
+        tag: '兒童節・超齡裝萌警訊',
+        quote: '兒童節是給十二歲以下小朋友過的，某些身分證字號開頭都已經是上個世紀的人了，就別再背著毛絨絨卡通書包、用娃娃音說「人家怕怕」了。',
+        yi: '展現符合年齡的成熟與體面',
+        ji: '在辦公室用疊字裝無辜推卸責任'
+      },
+      '2027-05-01': {
+        tag: '五一勞動節・假加班表演賽',
+        quote: '勞動節放假在家還硬要在群組傳一張「帶著筆電去咖啡廳趕進度」的擺拍，生怕長官不知道你有多愛演，其實螢幕上的 Word 檔從早上到現在連一個字都沒多。',
+        yi: '徹底關機享受真正的假期',
+        ji: '放假還要刻意在長官面前刷存在感'
+      },
+      '2027-06-09': {
+        tag: '端午節・包粽子流程化',
+        quote: '要是讓你來負責公司端午節發粽子，你一定會先開三場「粽葉與糯米賦能對齊會」，再設計一張十二種顏色的簽核表，等流程跑完粽子都發霉了。',
+        yi: '直接把粽子發給大家吃',
+        ji: '為了一顆粽子建立跨部門追蹤表'
+      },
+      '2027-08-09': {
+        tag: '七夕情人節・濾鏡自戀秀',
+        quote: '七夕沒人約沒關係，可怕的是有人把美顏濾鏡開到五官都快融化，再配上一句「寶寶今天也很乖喔」，然後在公司群組誤傳還假裝手滑。',
+        yi: '檢查傳送對象再按送出',
+        ji: '在工作群組「不小心」誤傳裝可愛自拍'
+      },
+      '2027-08-17': {
+        tag: '中元節・普渡供品擺盤學',
+        quote: '公司中元普渡拜拜，某些人搶著在長官旁邊扶香、表情虔誠得像在主持國政，拜完一轉身立刻用「採購報帳程序不符」卡掉基層同事的飲料錢。',
+        yi: '誠心拜拜、少卡別人報帳',
+        ji: '在普渡桌上展現你的官僚嘴臉'
+      },
+      '2027-09-15': {
+        tag: '中秋節・禮盒人情演戲日',
+        quote: '中秋節送禮最見識到什麼叫「看人下菜碟」，送長官的禮盒附上手寫卡片外加九十度鞠躬，面對基層同事來領月餅卻擺出一副「你簽收單填錯格了重填」的晚娘臉。',
+        yi: '一視同仁、少擺官架子',
+        ji: '拿著一盒月餅行使你的行政生殺大權'
+      },
+      '2027-10-10': {
+        tag: '雙十國慶・連假前夕儀式感',
+        quote: '國慶連假前一天，總有人喜歡在五點四十五分突然發一封「連假期間緊急聯絡機制說明」給全員，內容全是廢話，唯一目的只是想讓長官看到他還在崗位上。',
+        yi: '準時收包回家放假',
+        ji: '下班前十五分鐘製造無意義的群組通知'
+      },
+      '2027-10-31': {
+        tag: '萬聖節・本色出演日',
+        quote: '萬聖節大家都在煩惱要扮什麼，只有你完全不用變裝——直接穿上你平常最愛的那套高飽和螢光撞色穿搭，再配上簡報裡的藝術字配色，走出去就是全場最驚悚的造型。',
+        yi: '維持日常穿搭即可嚇人',
+        ji: '以為大家被你嚇到是在誇你可愛'
+      },
+      '2027-11-11': {
+        tag: '雙十一・辦公桌雜物災難',
+        quote: '雙十一過後，某些人的辦公桌簡直像被粉紅色塑膠垃圾轟炸過，擺滿廉價卡通公仔與閃亮亮貼紙，文件一找不到就嘟嘴說「哎呀人家桌子太可愛了嘛」。',
+        yi: '把桌面清空還給工作空間',
+        ji: '用「可愛」當作桌上亂成垃圾場的藉口'
+      },
+      '2027-12-09': {
+        tag: '滿一週年・高級黑觀察總結',
+        quote: '這本觀察日記滿一週年了！這 365 天我們見證了無數場會議室影帝飆戲、把三行字膨脹成五十頁的簡報奇蹟，以及用程序卡死全公司的偉大成就，真是令人肅然起敬。',
+        yi: '替自己頒發一座最佳戲精獎',
+        ji: '以為大家真的看不穿你的小把戲'
+      },
+      '2027-12-25': {
+        tag: '2027 聖誕節・紅綠配災難日',
+        quote: '聖誕節一到，某些品味獨特的同事終於找到理由把大紅色毛衣配上螢光綠長褲穿來上班了，還自以為是可愛的小精靈，其實看起來更像一顆行走的交通號誌燈。',
+        yi: '低調點綴一點聖誕元素即可',
+        ji: '把紅配綠高飽和度穿成視網膜災難'
+      },
+      '2027-12-31': {
+        tag: '最終頁・2027 歲末大結局',
+        quote: '恭喜撕完 388 頁！新的一年祝你演技更上一層樓、程序卡得更滴水不漏、簡報越做越複雜、穿搭越來越繽紛——畢竟職場如果少了你這種活寶，大家上班該有多無聊啊。',
+        yi: '微笑面對明年的新一輪宮鬥',
+        ji: '對號入座後跑去跟長官打小報告'
+      }
+    };
+
+    // 360+ 條專攻四大主軸（演戲給長官看、做事複雜化、用程序卡別人、品味差裝可愛）的獨立毒舌語錄庫
+    const UNIQUE_QUOTES_POOL = [
+      // ================= 主軸一：很會演戲給長官看 =================
+      '長官一走進辦公室，你的演技就自動切換成奧斯卡影帝模式，可惜戲份全在演給上面看，實際產出跟你的存在感一樣薄弱。',
+      '凌晨一點發信不是因為你認真，是因為你怕長官不知道你白天都在茶水間裝忙。',
+      '會議室裡點頭點得像雞啄米，散會後問你結論是什麼，你只記得幫長官倒了兩杯溫水。',
+      '長官沒在群組說話時你安靜得像尊雕像，長官一冒頭，你的「收到！馬上跟進！感謝長官指導！」比誰都快三秒。',
+      '平時走路健步如飛，只要長官經過你座位旁邊，你立刻眉頭深鎖、重重嘆氣，演得好像全公司的 KPI 都扛在你一個人肩上。',
+      '把別人的功勞包裝成「在長官英明領導下我方積極協調的成果」，這張嘴的厚臉皮程度，防彈衣都自嘆不如。',
+      '週報寫得像抗戰勝利宣言，仔細一看內容，不過是把上週沒做完的事換個高級動詞再寫一遍。',
+      '長官講個不好笑的冷笑話，你笑得比中樂透還激動，不知道的還以為你領的是劇組臨演通告費。',
+      '永遠在長官下班前五分鐘才抱著一疊文件衝進辦公室請示，這份時間管理大師的演技，不去演八點檔真是浪費人才。',
+      '在長官面前謙虛地說「這都是團隊的功勞」，轉頭在茶水間跟同事炫耀「還好有我跟長官親自匯報才過關」。',
+      '平時發個兩封電子郵件就喊得像跑完馬拉松，一到長官視察，你鍵盤敲得像在彈鋼琴，其實螢幕上開的是空白記事本。',
+      '長官在群組丟一個連結，你連點都沒點開就能在十秒內回覆「太有啟發性了！值得我們深度學習！」，這份閱讀速度建議申請金氏世界紀錄。',
+      '你對工作的熱情完全取決於長官的視線範圍，長官一轉身，你的靈魂就跟著一起下班了。',
+      '每次開會都要搶在最後一分鐘舉手說「我補充一點長官剛才提到的核心精神」，其實只是把長官的話換成倒裝句再念一遍。',
+      '週末故意在公司附近打卡發限動配文「為了專案繼續衝刺」，結果進辦公室吹了十分鐘冷氣自拍完就回家躺平了。',
+      '長官還沒開口要資料，你已經把彩虹屁吹到外太空；基層同事急著要你配合，你卻說「我最近忙著跟長官對齊大方向」。',
+      '你這輩子最精湛的專業技能，就是精準掌握長官每天幾點經過走廊，並提前三秒進入「痛苦思考狀」。',
+      '在長官面前表現得像個任勞任怨的苦行僧，背地裡把所有髒活累活全推給新人，還美其名曰「給年輕人歷練的機會」。',
+      '開會時筆記本寫得密密麻麻，長官看了頻頻點頭讚許，其實你本子上畫的全是正字記號在算還有幾分鐘放飯。',
+      '為了讓長官看到你有多敬業，連訂個便當都要抄送給三位副理，這份向上管理的覺悟真是令人嘆為觀止。',
+      '長官一問「這件事誰負責」，你立刻挺身而出談願景；長官一問「這件事怎麼出包了」，你馬上低頭翻找當初的責任歸屬表。',
+      '平時群組裡找不到人，一到長官發紅包或誇獎人的時候，你出現的速度比閃電還快。',
+      '你不是在工作，你是在舉辦一場「演給長官看的大型個人行為藝術展」。',
+      '每次在電梯裡遇到長官，你那副受寵若驚又誠惶誠恐的微笑，完美詮釋了什麼叫「職業級變臉」。',
+      '明明只是幫忙轉寄一封附件，在長官面前匯報時卻能講出「我歷經三輪跨部門溝通終於打通資訊壁壘」的史詩感。',
+      '長官說往東，你立刻誇讚東方日出象徵公司蒸蒸日上；隔天長官改口往西，你馬上讚美西方夕陽代表專案圓滿收官。',
+      '你的工作時間分配非常科學：5% 複製貼上，15% 推卸責任，剩下 80% 全用來設計如何在長官面前不經意地展現辛勞。',
+      '每次長官在群組發句「大家辛苦了」，你總能第一個跳出來回「不辛苦！能跟著長官打仗是我們的福氣！」，看得旁邊同事隔夜飯都要吐出來了。',
+      '桌面永遠堆滿看似機密的厚厚文件夾，其實裡面夾的全是去年的過期型錄，純粹用來營造「日理萬機」的視覺效果。',
+      '長官一不在辦公室，你連呼吸都覺得累；長官一踏進門，你連背脊都瞬間挺直了五公分。',
+      '在長官面前永遠是一副「我來扛、沒問題、交給我」的熱血模樣，轉過頭就跟同事哭訴「這根本不可能做完，長官根本不懂執行面」。',
+      '你發信的 CC（副本）名單永遠比收件人還長，生怕少抄送一位長官，你那微不足道的努力就白演了。',
+      '開會時長官看你一眼，你立刻露出「我完全領悟了您的深意」的崇拜眼神，其實你腦子裡正在想中午要吃排骨飯還是雞腿飯。',
+      '把「幫長官拿外送」寫進年度個人重要貢獻事項裡，這份對細節的執著，奧斯卡沒頒給你終身成就獎真是太可惜了。',
+      '你對長官的忠誠度就像 Wi-Fi 訊號，離長官辦公室越近滿格，一走出公司大門立刻斷線。',
+      '每次長官巡視，你都剛好在打一通表情嚴肅的電話，可惜如果有人按一下你桌上的免持聽筒，就會發現裡面傳來的是氣象預報語音。',
+      '別人升遷靠實力與業績，你升遷靠「長官每次抬頭都能看到你在座位上皺眉頭」。',
+      '在長官面前講話永遠輕聲細語、溫良恭儉讓，一面對實習生跟外包廠商，音量大得像在工地指揮交通。',
+      '你這副「長官不走我不走，長官一走我秒溜」的默契，不知道的還以為你跟長官裝了同步感應器。',
+      '為了在長官面前表現出你有在思考，每次開會都硬要問一個毫無營養的假大空問題，浪費全場十五分鐘只為刷你那三秒的存在感。',
+      '長官隨口提的一句「這個顏色好像有點暗」，你立刻連夜做出十二個版本的高飽和度色卡請示，這份奴性簡直感天動地。',
+      '你不是不會做事，你只是把所有智商都拿去研究「長官今天心情好不好、喜歡聽哪種馬屁」了。',
+      '每次專案出事，你總能用最誠懇的語氣對長官說「這件事我也有責任，是我沒有把同事督導好」，一句話就把鍋甩得乾乾淨淨還順便立了人設。',
+      '平時在辦公室像條鹹魚，長官一靠近立刻化身華爾街之狼，這切換速度連變色龍都得拜你為師。',
+      '你以為長官真的看不出來你在演戲？人家只是懶得拆穿你，畢竟養一個免費的氣氛組偶爾看著也挺解悶的。',
+
+      // ================= 主軸二：做事複雜化 =================
+      '把三分鐘能講完的事做成四十頁簡報，不叫專業，叫怕別人發現你其實沒內容。',
+      '你的工作能力全點在把簡單的事情複雜化，好讓自己看起來不可或缺，殊不知大家只覺得你很擋路。',
+      '為了決定下午茶喝什麼而開一場「跨部門需求對齊會議」，這份儀式感建議直接申報世界文化遺產。',
+      '講人話會過敏嗎？非要把「寄信給客戶」說成「建立高頻觸達的私域賦能閉環」，翻譯完大家依然不知道你到底寄了沒。',
+      '買兩盒釘書針的小事，你硬是做了一張包含十二種顏色、五個下拉式選單的動態追蹤表，結果表做好了，釘書針還沒買。',
+      '你最大的才華，就是把一條直線的路走成九彎十八拐，最後再感慨一句「這個專案的水真的很深」。',
+      '開會前先開「會前會」，開完會再開「會後復盤會」，真正幹活的時間加起來不到十分鐘，剩下的時間全在討論「我們該怎麼討論」。',
+      '一段五十字的說明，你非要畫成七層架構圖外加二十個雙向箭頭，看懂這張圖的難度比破解摩斯密碼還高。',
+      '你不是在解決問題，你是在替原本不存在的問題設計一套「全生命週期管理方案」。',
+      '每次聽你匯報都像在聽天書，「抓手、顆粒度、底層邏輯、組合拳」輪番轟炸，講了半小時，連個具體日期都說不出來。',
+      '一件只需要在群組回個「好」字的事情，你偏要發一封主旨長達兩行的正式郵件，還要附上三份歷史參考附件。',
+      '把「我還沒做」包裝成「目前正處於前期調研與多維度可行性評估階段」，這份文字造詣不去寫科幻小說真是屈才了。',
+      '你設計的 SOP 流程圖密密麻麻像張蜘蛛網，唯一的功用就是把所有想認真做事的人全都黏死在半路上。',
+      '為了對齊一個標點符號而拉了八個人開線上會議，你對「顆粒度」的執著，顯微鏡看了都自嘆不如。',
+      '原本兩個人傳個訊息就能搞定的事，經過你「系統化整合」之後，成功變成了五個部門互相踢皮球的長期抗戰。',
+      '你的簡報頁數跟你的實際貢獻永遠成反比，字越多、圖越花，代表你心裡越虛。',
+      '不要把「製造混亂」當成「工作嚴謹」，你把水攪渾了並不代表你就變成了深海巨獸。',
+      '每次你說「我們來拉齊一下認知」，大家就知道接下來又有一個小時的寶貴生命要被你拿去唸經了。',
+      '連訂個會議室都要先填寫「空間資源申請與效益預估表」，你這套管理邏輯要是拿去開早餐店，客人還沒拿到蛋餅就先餓死了。',
+      '你很擅長用三十個英文縮寫把一件小學生都能懂的常識，包裝成只有你才懂的商業機密。',
+      '做事沒有重點、邏輯全靠跳躍，偏偏還最喜歡在結尾加上一頁「未來戰略佈局展望」，看得長官都懷疑人生。',
+      '別人做專案是「發現問題、解決問題」，你做專案是「創造流程、增加表單、開會檢討為什麼進度落後」。',
+      '把「影印十份資料」講成「完成線下紙質載體的精準分發與覆蓋」，你這張嘴不去當電視購物台主持人真是浪費。',
+      '你的 Excel 表格公式複雜到連 NASA 工程師都要研究半天，結果裡面統計的只是辦公室這個月喝掉了幾桶礦泉水。',
+      '每次開會你都要求大家「先聚焦大方向，不要陷入執行細節」，等大家討論完大方向，你又說「沒有執行細節怎麼落地」，正反話全讓你說完了。',
+      '你對「儀式感」的追求已經病入膏肓，換個燈泡都要先寫一份《照明設備升級換代風險評估報告》。',
+      '一件本來今天就能結束的雜事，被你拆分成「一期試點、二期優化、三期全面賦能」，硬生生拖成了跨年度大戲。',
+      '不要以為在簡報裡塞滿「生態系、矩陣、閉環」就能掩蓋你連基本加減乘除都算錯的事實。',
+      '你每次發起的「腦力激盪會議」，最後都變成了你一個人的「名詞解釋獨角戲」。',
+      '把簡單的事做複雜不叫有深度，那叫思維混亂外加表達能力障礙。',
+      '你之所以這麼喜歡把流程搞得像迷宮，是因為只有把大家都繞暈了，才沒人發現你其實站在原地一步都沒動。',
+      '一份兩頁就能看完的合約，你硬是加了十八條「防禦性補充備忘錄」，結果法務看了直接退回重寫，完美達成零進度成就。',
+      '每天忙著更新各種「進度追蹤看板」，紅黃綠燈號切換得比聖誕樹還熱鬧，唯一沒變的就是實際完成率依然是 0%。',
+      '你講話能不能不要每三句就夾雜一個「本質上來說」？你連表面現象都還沒搞清楚，就急著探討本質了？',
+      '為了選出團建餐廳而製作一份包含十二項權重評分的問卷，等大家填完問卷，餐廳都已經客滿訂不到位了。',
+      '你的工作哲學就是：能開會解決的絕不發訊息，能發郵件的絕不打電話，能拖到下週的絕不今天做完。',
+      '看著你把一個簡單的檔案命名規則寫成三千字操作手冊，我深深體會到什麼叫做「用戰術上的勤奮掩蓋戰略上的無能」。',
+      '每次聽你說「這個案子我們要打一套組合拳」，大家心裡都在默念：拜託你先把最基本的刺拳打準再說吧。',
+      '你做的甘特圖漂亮得像幅現代抽象畫，可惜上面標註的每一個時間節點，從來沒有一個準時達成過。',
+      '不要再發明新的內部管理黑話了，你連中文主詞受詞都還沒用順，就別硬湊什麼「雙向賦能」了。',
+      '一件五分鐘能處理完的客訴，你非要拉上三個部門開「根因分析復盤會」，結果客戶等不及早就去消保會檢舉了。',
+      '你對「結構化思維」最大的誤解，就是以為把一段廢話拆成「一、二、三點」就叫做有邏輯。',
+      '別人追求的是「降本增效」，你追求的是「增表增會」，為公司的影印紙消耗量做出了不可磨滅的貢獻。',
+      '每次只要你一介入某個專案，原本順暢的溝通立刻變得像在泥沼裡推車，這份「化簡為繁」的超能力真是無人能敵。',
+      '把「不知道」說成「這個維度的數據顆粒度目前還不夠支撐我們做出精準判斷」，論裝腔作勢，你認第二沒人敢認第一。',
+
+      // ================= 主軸三：喜歡用程序卡別人 =================
+      '手裡握著一點點微不足道的簽核權，就以為自己是紫禁城裡的太后，不卡別人兩關渾身不對勁。',
+      '嘴上天天掛著「一切照程序走」，其實程序只是你用來掩飾自己不想負責、又想刷存在感的遮羞布。',
+      '退件理由寫得比碩士論文還長，只因為日期少寫了一個斜線，看來你人生唯一的成就感就是讓別人重跑流程。',
+      '別人在想怎麼幫公司把業務推進，你在想怎麼從規章制度的角落裡翻出一條三年前的舊規定把人家擋在門外。',
+      '平時找你蓋章永遠不在座位上，一到下午四點五十五分你準時出現，並冷冷地說一句「超過收件時間了，明天請早」。',
+      '拿著雞毛當令箭的最高境界，就是你明明只是個負責收發文件的窗口，卻擺出一副御史大夫審犯人的嘴臉。',
+      '申請表少勾一個框框你就直接整份退回，明明你順手幫人打個勾只要一秒鐘，但你寧願花十分鐘寫一封語氣冰冷的退件通知信。',
+      '「我們規定就是這樣」這句話從你嘴裡說出來特別順溜，奇怪的是，當你自己要報帳或請假時，規定突然就變得很有彈性了。',
+      '你對規章制度的熟悉程度令人敬佩，尤其是那些專門用來「拒絕別人、推卸責任」的條款，你簡直倒背如流。',
+      '急件送到你手上，你慢條斯理地說「照規定要提前七個工作天申請」，等七天過去黃花菜都涼了，你剛好可以兩手一攤說「那這案子結案吧」。',
+      '你不是公司的守門員，你是公司效率的絆腳石，專職負責把所有人的熱情消磨在無止盡的補件地獄裡。',
+      '每次別人請你幫忙，你第一句話永遠是「你有先提單嗎？沒提單我這邊沒辦法處理」，這副公事公辦的嘴臉，不知道的還以為你是銀行櫃檯防彈玻璃。',
+      '字體大小 11.5 跟 12 的差別，在正常人眼裡根本看不出來，在你眼裡卻是足以影響公司存亡的重大違規事項。',
+      '你把「程序正義」當成尚方寶劍，其實大家心裡都清楚，你只是因為業務能力不行，只能靠卡別人流程來刷一點可憐的權力感。',
+      '別人是「逢山開路、遇水架橋」，你是「逢人設卡、遇事退件」，完美貫徹了多一事不如少一事的官僚精髓。',
+      '同樣一份申請單，跟你好的人送來叫「特事特辦」，跟你不熟的人送來叫「不符規範、退回重擬」，這雙重標準玩得比誰都溜。',
+      '你退件的時候從來不一次性把所有問題講完，今天退說少個章，明天退說日期格式不對，後天再退說附件順序顛倒，簡直把擠牙膏玩成了藝術。',
+      '手裡那顆小小的「已審核」印章，大概是你這輩子唯一能對別人指手畫腳的權力來源了，難怪你蓋得這麼珍惜。',
+      '嘴上說著「我也是為了保護大家符合內控規定」，實際上出事的時候你跑得比誰都快，還會順便補一句「當初我就有提醒過他們流程有瑕疵」。',
+      '為了報銷兩百塊的計程車費，你要求同事提供起訖點地圖截圖、加班核准單與三級主管簽名，你的時間成本原來比兩百塊還不值錢。',
+      '你對「權責劃分」的敏感度堪比雷達，只要有一絲絲可能沾到邊的責任，你能在三秒內精準找出應該由隔壁部門承辦的條文依據。',
+      '看著別人在你座位前焦急地解釋專案有多趕，你卻面無表情地推了推眼鏡說「沒有例外，系統沒跑完就是不能放行」，那一刻你一定覺得自己帥呆了吧？',
+      '所謂的「流程優化」，經過你的手之後，永遠都是從原本的五個簽核關卡「優化」成十二個關卡。',
+      '你不是在維護制度，你是在享受那種「雖然我職級不高，但沒有我點頭你們誰都別想過」的微妙快感。',
+      '當長官急著要東西時，你的流程瞬間變成「綠色通道十分鐘火速辦結」；當基層同事急著要東西時，你的流程立刻變成「依序排隊預計兩週」。',
+      '一份文件明明電子檔看一眼就能確認，你偏要別人印出來、簽完名、掃描成 PDF 再上傳系統，只因為「規定需要紙本留存」。',
+      '你人生中最快樂的時刻，莫過於在星期五下午五點整，準時按下「退件」按鈕，然後心滿意足地關機下班。',
+      '不要把你的「刁難」美化成「嚴謹」，真正的嚴謹是幫人把關不出錯，而你純粹是為了卡而卡、自尋樂趣。',
+      '別人問你「請問這個表單要去哪裡下載」，你冷冷回一句「公告區自己找，去年三月發過信」，多打五個字告訴人家路徑是會折壽嗎？',
+      '你就像高速公路上的收費站，而且還是只開一個車道、人工慢速找零的那種，全公司的塞車源頭幾乎都集中在你這裡。',
+      '每次只要聽到你說「原則上不行」，大家就知道接下來要開始跟你演一場「求你通融一下」的宮廷大戲了。',
+      '你把簡單的行政服務做成了「求爺爺告奶奶」的施捨，不知道的還以為這筆預算都是從你個人私房錢裡掏出來的。',
+      '規定是死的，人是活的，但你成功把自己活成了一塊比規定還要僵硬的墓碑。',
+      '連領兩支原子筆都要先在系統裡填寫「辦公耗材領用申請單」並等待兩級主管審批，你這套防賊機制真是令人肅然起敬。',
+      '你對別人的要求永遠是「嚴格執行標準」，對自己的要求永遠是「我最近單子太多處理不完，你們自己催一下」。',
+      '退件通知信裡的「敬請知悉」四個字，從你鍵盤裡敲出來都帶著一股濃濃的「有種你去告我啊」的囂張氣息。',
+      '你這副「多做多錯、不做不錯、卡死別人最安全」的處事哲學，真是把職場躺平學發揮到了極致。',
+      '明明一句話能解釋清楚的規範，你偏要甩一份五十頁的 PDF 規定彙編給對方說「第 38 條自己看」，這份冷漠真是專業級的。',
+      '你以為大家怕你是因為你很有威嚴？醒醒吧，大家只是懶得跟一個只會背法條的機器人浪費口水而已。',
+      '只要看到有人沒照你的規矩辦事，你臉上那股「抓到你把柄了」的興奮光芒，連辦公室日光燈都自愧不如。',
+      '你在流程上設置的每一道關卡，最後都會變成公司競爭力流失的破口，但你不在乎，只要你今天又成功退了三份件就夠了。',
+      '把「我不幫忙」說得如此大義凜然、如此符合內控精神，論甩鍋與推責的藝術，你絕對是業界標竿。',
+      '每次你說「這個案子還需要再走一輪會簽」，全辦公室都能聽見プロジェクト（專案）心碎的聲音。',
+      '你守著那套過時的舊流程不放，就像守財奴抱著一堆已經作廢的舊鈔票，還以為自己富可敵國。',
+      '真想頒給你一面「全公司最佳剎車皮」錦旗，不管多緊急的任務，只要到了你手上都能瞬間煞停在起跑線上。',
+
+      // ================= 主軸四：品味不佳以為自己可愛 =================
+      '把高飽和度的死亡芭比粉跟螢光綠穿在身上，還以為自己是走日系可愛風，其實同事的眼睛都在申請職災理賠。',
+      '年紀不小了還喜歡在公事群組用疊字裝可愛，這份對自身魅力的盲目自信，連十級美顏濾鏡都救不回來。',
+      '你的簡報配色跟你的穿搭一樣充滿驚喜，紅底綠字外加立體陰影藝術字，每一頁都在挑戰人類視網膜的極限。',
+      '手機殼上掛著比手機還大三倍的毛絨絨醜玩偶，開會時往桌上一擺還嘟嘴說「它今天陪我一起開會喔」，旁邊同事的拳頭都硬了。',
+      '把「人家不會嘛、好難喔、幫幫寶寶嘛」當成職場萬能通行證，醒醒吧，大家幫你不是因為你可愛，是因為怕你再撒嬌下去會引發集體生理不適。',
+      '你對「時尚」最大的誤解，就是把所有流行元素一股腦全往身上堆，最後把自己打扮成一棵行走的聖誕樹還沾沾自喜。',
+      '明明是一份嚴肅的財務報表，你非要用粉紅色標楷體外加愛心符號當項目符號，你以為這叫「有溫度」，其實這叫「不專業」。',
+      '照鏡子的時候能不能不要只看局部？那件荷葉邊泡泡袖上衣穿在少女身上叫甜美，穿在你身上真的只剩下「壯碩」兩個字。',
+      '每次在群組發自拍都要把眼睛修得像外星人、下巴尖得能戳死人，然後配文「素顏隨便拍拍好醜喔」，你這份虛偽的謙虛真是讓人佩服。',
+      '辦公桌上擺滿了五顏六色的廉價塑膠公仔與閃亮亮貼紙，文件一找不到就歪頭吐舌頭說「哎呀人家桌子太可愛了嘛」，這副作派真的讓人很想替你清理桌面。',
+      '不要以為講話故意把尾音拉長、夾著嗓子說話就叫做「聲音甜美」，聽在正常人耳裡，那跟指甲刮黑板的聲音沒什麼兩樣。',
+      '你的穿搭品味就像隨機亂數生成器，豹紋配條紋、螢光橘配寶藍色，每天早上進辦公室都像在開審美盲盒。',
+      '都已經是能當部門主管的年紀了，還頂著一顆厚重齊瀏海配雙馬尾來上班，這份強行裝嫩的勇氣，連時間老人看了都要退避三舍。',
+      '公事郵件結尾非要加上「(｡•ㅅ•｡)♡ 拜託拜託囉～」，客戶收到信的時候應該在懷疑你們公司是不是雇用了童工。',
+      '你以為你眨眼歪頭的樣子像偶像劇女主角，其實在同事眼裡，你只是臉部神經有點抽搐。',
+      '把廉價地攤貨穿出名牌感叫本事，把好幾千塊的品牌衣服穿出菜市場大甩賣的質感，這也是你獨一無二的審美天賦。',
+      '簡報背景放一張解析度低到起馬賽克的卡通風景圖，上面再壓滿七彩漸層文字，你這份設計美學建議直接送進現代藝術博物館當反面教材。',
+      '每次出包不道歉，第一反應永遠是瞪大眼睛、雙手捧臉說「嗚嗚人家不是故意的啦」，這套「裝傻賣萌推責法」你到底打算用到幾歲？',
+      '你對「韓系歐膩」這四個字是不是有什麼深仇大恨？明明穿得像鄉下進城趕集的親戚，還硬要對著鏡頭比剪刀手裝俏皮。',
+      '電腦桌布跟通訊軟體背景全是一片刺眼的螢光粉紅，每次你請同事過去看螢幕討論事情，對同事來說都是一場視力摧殘。',
+      '不要再買那些印滿巨大卡通圖案的衛衣了，穿在你身上並沒有顯得你童心未泯，只顯得你跟社會職場格格不入。',
+      '你在群組裡刷屏發的那幾十張「超萌小動物哭哭貼圖」，並不會讓你的工作效率變高，只會讓大家想把你踢出群組。',
+      '把過期的流行語當成寶，「寶寶心裡苦、藍瘦香菇」掛在嘴邊，你這份與時代脫節的幽默感真是令人尷尬到腳趾摳地。',
+      '每次照相都要搶在最前面嘟嘴比愛心，以為自己是全場最萌的 C 位，其實照片洗出來大家第一個裁掉的就是你。',
+      '你的審美標準非常穩定：只要是閃亮亮的、粉嫩嫩的、毛絨絨的、高飽和度的，不管搭不搭全往自己身上招呼就對了。',
+      '在嚴肅的跨部門檢討會上突然用娃娃音說「哎呀這個數據好討厭喔」，全場突然安靜下來不是因為被你萌到了，是因為大家都在努力憋住不翻白眼。',
+      '你送給同事的伴手禮永遠是那種包裝花里胡哨、裡面難吃到讓人懷疑人生的網紅聯名零食，果然你的味覺跟你的視覺品味一樣災難。',
+      '別再對著辦公室的玻璃門撥頭髮練習甜美微笑了，路過的快遞小哥都被你這副自我陶醉的表情嚇得差點掉包裹。',
+      '一份兩頁的企劃書，你硬是用了六種不同的華康少女體與娃娃體，字體大大小小錯落有致，看得審核主管差點當場腦溢血。',
+      '你以為你背個亮片雙肩包配蝴蝶結髮箍是「減齡穿搭」，其實背影看起來就像偷背了小學生書包的迷路成年人。',
+      '每次別人誇你衣服「很特別、很有個人風格」，那其實是成年人社交裡「好醜但我不好意思直說」的最高級委婉表達，偏偏你還聽得心花怒放。',
+      '不要再在工作群組發「早安安～今天也要元氣滿滿喔啾咪」了，大家一大早不想上班已經夠煩了，還要承受你這波精神攻擊。',
+      '你對「復古風」的詮釋非常獨特，直接把衣櫃裡十年前淘汰的過時單品翻出來混搭，穿出了一種「時光機故障」的荒誕感。',
+      '明明長了一張精明幹練的臉，偏偏要硬凹「天然呆、迷糊小可愛」的人設，每次算錯帳就拍腦袋說「人家數學不好嘛」，真當公司是慈善機構啊？',
+      '你的簡報動畫效果多到像在放煙火，每一行字都要旋轉、彈跳、閃爍才肯出現，看完整場簡報大家什麼重點都沒記住，只覺得頭很暈。',
+      '把「沒品味」包裝成「不隨波逐流的獨特美學」，這份強大的心理素質，建議分享給所有為穿搭煩惱的人。',
+      '每次聚餐拍照都要把頭歪成四十五度角外加捧臉殺，這套從十年前沿用至今的招牌動作，連相機鏡頭看了都想自動關機。',
+      '你在辦公桌上放的那個會發光的七彩小風扇，除了在開會時閃瞎對面同事的眼睛以外，沒有任何實際降溫效果。',
+      '不要再把「我這個人比較少女心」當成辦公室雜亂無章、做事丟三落四的擋箭牌了，少女心不背這個黑鍋。',
+      '穿著一身亮黃色運動服配高跟鞋來上班，這份大膽前衛的混搭勇氣，連巴黎時裝週的設計師看了都要連夜買站票逃跑。',
+      '每次跟男同事講話就自動切換成「氣音模式」，一轉頭跟女同事講話立刻變回「大聲公模式」，這變聲器內建得真是渾然天成。',
+      '你挑的團隊制服顏色丑到連保潔阿姨都嫌棄，偏偏你還一臉得意地問大家「是不是超顯白、超有活力」，全場的沉默震耳欲聾。',
+      '把幾十個不同風格的吊飾全掛在識別證掛繩上，走起路來叮叮噹噹響得像頭牛，不知道的還以為是廟會出巡。',
+      '你對自己顏值與可愛程度的誤解，大概就像你對自己工作能力的評價一樣——盲目、樂觀，且與事實嚴重不符。',
+      '誠心建議你把買那些螢光色衣服與卡通周邊的錢省下來，去報一門基礎色彩學與職場禮儀課，對你和同事的眼睛都是一種救贖。',
+
+      // ================= 綜合四合一跨界毒舌金句 =================
+      '在長官面前演戲演得像個苦情女主角，在同事面前卡流程卡得像個冷血劊子手，這雙面演技不去領奧斯卡真是可惜了。',
+      '穿著一身死亡芭比粉套裝，在會議室裡花一小時用「賦能閉環」解釋為什麼今天不能蓋章，你簡直集齊了職場四大奇觀。',
+      '你把簡單的事情複雜化，再用程序把別人卡死，最後用疊字撒嬌說「哎呀流程就是這樣嘛人家也沒辦法」，這套連招真是無敵了。',
+      '凌晨兩點穿著卡通睡衣自拍發工作群組說「還在替長官優化簡報細節喔」，演戲、裝可愛、做無用功三項全能，全公司就服你。',
+      '長官一來你就皺眉頭演焦慮，長官一走你就用「格式不符」退別人件，轉頭還能在茶水間嘟嘴說自己今天好累，戲路之寬令人嘆服。',
+      '把三分鐘的進度做成五十頁紅配綠簡報，只為了在長官面前展示你有多努力，結果長官看完眼睛痛，同事看完心好累。',
+      '手裡握著簽核權卡死全公司，嘴裡喊著「一切照顆粒度對齊」，身上穿著螢光綠毛衣裝無辜，你一個人就撐起了整棟大樓的荒謬指數。',
+      '平時卡別人流程比誰都嚴格，輪到自己出包時立刻切換成「人家只是個小迷糊嘛」的娃娃音模式，這變臉速度連川劇大師都要甘拜下風。',
+      '為了向長官證明你很重視這個專案，你硬是設計了一套沒有人看得懂的十二色追蹤表，順便規定大家填錯一格就要重跑流程。',
+      '你在長官面前是「任勞任怨老黃牛」，在流程上是「滴水不漏攔路虎」，在穿搭上是「螢光閃閃小可愛」，一個人活成了一支馬戲團。',
+      '每次開會都要用最複雜的黑話把簡單問題講成世紀難題，散會後再第一個衝去幫長官提公事包，這份職場生存智慧真是讓人自愧不如。',
+      '穿著滿身荷葉邊裝嫩，用最甜美的娃娃音說出最冰冷的「不好意思沒提單不能幫你處理喔」，這反差感殺傷力極強。',
+      '把「幫長官訂咖啡」寫成一份包含溫度、甜度、送達時間顆粒度的標準作業程序，你對形式的執著已經超越了人類的極限。',
+      '長官沒看你的時候你在網購螢光色醜娃娃，長官一經過你立刻切回那個做了一週都沒做完的四十頁空白架構圖，時間管理大師非你莫屬。',
+      '你以為用程序卡別人能顯得你很重要，把事情複雜化能顯得你很專業，穿得花花綠綠能顯得你很可愛——其實大家只覺得你很麻煩。',
+      '在群組裡用疊字提醒大家「記得填寫跨部門賦能對齊表表喔不然人家會退件件喔」，看完這句話，全辦公室的血壓同時飆升了二十點。',
+      '你這輩子最大的成就，就是成功用一套沒有人看得懂的複雜流程，把長官唬得一愣一愣的，順便把所有想幹實事的同事全氣走了。',
+      '每次長官巡視，你都剛好在調整你那台貼滿閃亮亮水鑽的計算機，嘴裡還唸唸有詞假裝在算大數據，這畫面太美我不敢看。',
+      '不要再把「我是按規定辦事」跟「人家只是想讓簡報看起來活潑一點」當成你製造職場災難的藉口了。',
+      '總結這一年對你的觀察：演技滿分、流程滿分、廢話滿分、螢光穿搭滿分——唯獨對公司的實際貢獻，依然穩定保持在零分。'
+    ];
+
+    // 陰陽怪氣版「宜 / 忌」詞庫（緊扣四大主軸）
+    const YI_LIST = [
+      '長官經過時大聲嘆氣揉太陽穴',
+      '把三分鐘的事寫成四十頁簡報',
+      '用字體大小差 0.5 退別人件',
+      '穿螢光色系裝日系小可愛',
+      '在凌晨 23:58 發信刷存在感',
+      '開會狂講「賦能、閉環、顆粒度」',
+      '拿著雞毛當令箭卡死所有流程',
+      '在公事群組用疊字與波浪號撒嬌',
+      '會議室點頭如搗蒜、散會全忘光',
+      '為了買下午茶開跨部門對齊會',
+      '下午四點五十五分準時拒絕收件',
+      '用紅配綠藝術字挑戰同事視網膜',
+      '抄送二十位長官匯報寄出了一封信',
+      '把簡單通知改寫成十二色追蹤表',
+      '用「一切按規定辦理」推卸所有責任',
+      '辦公桌堆滿粉紅塑膠公仔裝迷糊',
+      '搶在長官面前九十度鞠躬端茶水',
+      '把沒做完包裝成「多維度調研中」',
+      '分三次擠牙膏式退件折磨同事',
+      '夾著嗓子用娃娃音推卸工作失誤'
+    ];
+
+    const JI_LIST = [
+      '安靜把事情做完不發群組匯報',
+      '用小學生聽得懂的白話文溝通',
+      '順手幫同事通融一秒鐘的小事',
+      '穿低調素色衣服保護大家眼睛',
+      '在正常下班時間內把工作處理完',
+      '直接給出明確結論不繞彎子',
+      '替專案推進著想而簡化繁瑣表單',
+      '用符合實際年齡的語氣正常說話',
+      '把功勞誠實歸還給真正做事的人',
+      '不開會直接傳訊息解決三分鐘小事',
+      '一次性把退件修改意見全部講完',
+      '承認自己穿搭與簡報審美有待加強',
+      '長官不在時依然保持正常工作效率',
+      '精簡簡報頁數只保留核心數據',
+      '主動協助跨部門解決流程卡關',
+      '把辦公室當工作場所而非個人秀場',
+      '對基層同事與長官保持同樣的禮貌',
+      '用常識判斷而非死背過時舊規章',
+      '清理桌上妨礙辦公的閃亮亮雜物',
+      '承認自己其實沒那麼忙也沒那麼可愛'
+    ];
+
+    // 星期中文對照與陰陽怪氣標籤
+    const WEEKDAYS_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const WEEKDAYS_TAG = [
+      '週日・明早演戲劇本預習日',
+      '週一・會議室影帝開工大吉',
+      '週二・跨部門顆粒度對齊日',
+      '週三・流程卡關與退件高峰',
+      '週四・螢光穿搭視網膜災難',
+      '週五・下班前五分鐘發信秀',
+      '週六・朋友圈擺拍加班表演日'
+    ];
+
+    // 全局資料陣列：儲存 2026-12-09 到 2027-12-31 的所有 388 天資料
+    let ALL_DAYS = [];
+    let DATE_INDEX_MAP = {};
+    let currentIdx = 0;
+    let isAnimating = false;
+    let currentMonthViewIndex = 0;
+    let favorites = [];
+
+    // 13 個月份列表
+    const MONTHS_LIST = [
+      { year: 2026, month: 12 },
+      { year: 2027, month: 1 },
+      { year: 2027, month: 2 },
+      { year: 2027, month: 3 },
+      { year: 2027, month: 4 },
+      { year: 2027, month: 5 },
+      { year: 2027, month: 6 },
+      { year: 2027, month: 7 },
+      { year: 2027, month: 8 },
+      { year: 2027, month: 9 },
+      { year: 2027, month: 10 },
+      { year: 2027, month: 11 },
+      { year: 2027, month: 12 }
+    ];
+
+    /**
+     * 格式化日期物件為 YYYY-MM-DD
+     */
+    function formatDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * 初始化生成全部 388 天的酸度爆表日曆資料（確保 100% 不重複）
+     */
+    function initCalendarData() {
+      const start = new Date(2026, 11, 9); // 2026-12-09
+      const end = new Date(2027, 11, 31);  // 2027-12-31
+
+      let poolIdx = 0;
+      let cursor = new Date(start);
+      let dayCounter = 1;
+
+      while (cursor <= end) {
+        const dateStr = formatDateStr(cursor);
+        const year = cursor.getFullYear();
+        const month = cursor.getMonth() + 1;
+        const day = cursor.getDate();
+        const dow = cursor.getDay();
+        const isWeekend = (dow === 0 || dow === 6);
+
+        let quote = '';
+        let tag = '';
+        let yi = '';
+        let ji = '';
+        let isSpecial = false;
+
+        if (SPECIAL_DATES[dateStr]) {
+          const sp = SPECIAL_DATES[dateStr];
+          quote = sp.quote;
+          tag = sp.tag;
+          yi = sp.yi;
+          ji = sp.ji;
+          isSpecial = true;
+        } else {
+          // 從四大主軸不重複語錄庫依序取出，確保 388 天無任何一句重複
+          quote = UNIQUE_QUOTES_POOL[poolIdx % UNIQUE_QUOTES_POOL.length];
+          poolIdx++;
+          tag = WEEKDAYS_TAG[dow];
+          yi = YI_LIST[(dayCounter * 3 + dow) % YI_LIST.length];
+          ji = JI_LIST[(dayCounter * 5 + dow * 2) % JI_LIST.length];
+        }
+
+        const record = {
+          index: dayCounter - 1,
+          dayNumber: dayCounter,
+          dateStr,
+          year,
+          month,
+          day,
+          dow,
+          weekdayZh: WEEKDAYS_ZH[dow],
+          isWeekend,
+          isSpecial,
+          tag,
+          quote,
+          yi,
+          ji
+        };
+
+        ALL_DAYS.push(record);
+        DATE_INDEX_MAP[dateStr] = record.index;
+
+        cursor.setDate(cursor.getDate() + 1);
+        dayCounter++;
+      }
+
+      // 自動偵測系統今日日期，若在範圍內則預設開啟今天，否則開啟第一頁 2026-12-09
+      const sysTodayStr = formatDateStr(new Date());
+      if (DATE_INDEX_MAP[sysTodayStr] !== undefined) {
+        currentIdx = DATE_INDEX_MAP[sysTodayStr];
+      } else {
+        currentIdx = 0;
+      }
+    }
+
+    /**
+     * 讀取 LocalStorage 收藏
+     */
+    function loadFavorites() {
+      try {
+        const saved = localStorage.getItem('ganhua_sarcastic_calendar_favs_v3');
+        if (saved) {
+          favorites = JSON.parse(saved);
+        }
+      } catch (e) {
+        favorites = [];
+      }
+      updateFavBadge();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem('ganhua_sarcastic_calendar_favs_v3', JSON.stringify(favorites));
+      } catch (e) {
+        // 忽略無痕模式儲存限制
+      }
+      updateFavBadge();
+    }
+
+    function updateFavBadge() {
+      document.getElementById('favCountBadge').textContent = favorites.length;
+    }
+
+    /**
+     * 產生單張日曆頁 HTML 內容
+     */
+    function buildCardHTML(item) {
+      const accentColor = (item.isWeekend || item.isSpecial) ? 'text-[#b8332a]' : 'text-[#262320]';
+      const badgeBg = item.isSpecial
+        ? 'bg-[#b8332a] text-[#fcf9f2]'
+        : (item.isWeekend ? 'bg-[#f8e9e8] text-[#b8332a] border border-[#ebc8c5]' : 'bg-[#ede6d8] text-[#5c554d]');
+
+      const sysTodayStr = formatDateStr(new Date());
+      const todayTarget = DATE_INDEX_MAP[sysTodayStr] !== undefined ? sysTodayStr : START_DATE_STR;
+      const isToday = item.dateStr === todayTarget;
+
+      return `
+        <!-- 頂部年份、月份與進度 -->
+        <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-[#6e675f] mb-3">
+          <div class="flex items-center gap-2">
+            <span class="font-serif-tc font-bold text-base sm:text-lg text-[#262320]">${item.year} 年 ${item.month} 月</span>
+            ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-[#262320] text-[#fcf9f2] text-[11px] font-bold">今天</span>' : ''}
+          </div>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#f2ece0] border border-[#e0d7c6] text-[#6e675f]">
+            第 ${item.dayNumber} / ${ALL_DAYS.length} 天
+          </span>
+        </div>
+
+        <!-- 超大日期數字與星期 + 右上復古紅印章 -->
+        <div class="relative flex flex-col items-center justify-center py-3 sm:py-4 border-y border-[#e6dec8] my-2">
+          <!-- 酸度爆表小紅印 -->
+          <div class="roast-stamp absolute top-2.5 right-1 px-2 py-0.5 rounded text-[10px] font-serif-tc font-black tracking-widest select-none opacity-85">
+            酸度爆表
+          </div>
+
+          <div class="font-serif-tc font-black text-7xl sm:text-8xl leading-none tracking-tight ${accentColor}">
+            ${String(item.day).padStart(2, '0')}
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span class="font-serif-tc font-bold text-base sm:text-lg ${accentColor}">
+              ${item.weekdayZh}
+            </span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-medium ${badgeBg}">
+              ${item.tag}
+            </span>
+          </div>
+        </div>
+
+        <!-- 今日陰陽怪氣幹話主文 -->
+        <div class="my-5 sm:my-6 min-h-[115px] sm:min-h-[125px] flex flex-col justify-center">
+          <div class="text-[11px] tracking-[0.2em] text-[#b8332a] uppercase mb-2 font-bold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#b8332a]"></span>
+            <span>今日高級黑觀察實錄</span>
+          </div>
+          <p class="font-serif-tc font-bold text-lg sm:text-xl leading-relaxed text-[#262320] tracking-wide">
+            「${item.quote}」
+          </p>
+        </div>
+
+        <!-- 復古黃曆：今日宜 / 今日忌 -->
+        <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-dashed border-[#d8cfc0] text-xs sm:text-sm">
+          <div class="bg-[#f5efe4] rounded-2xl p-2.5 border border-[#e5dccb]">
+            <div class="flex items-center gap-1.5 font-bold text-[#2f6f4e] mb-1">
+              <span class="w-5 h-5 rounded-full bg-[#2f6f4e] text-white text-[11px] flex items-center justify-center font-serif-tc">宜</span>
+              <span>今日宜</span>
+            </div>
+            <p class="text-[#3d3833] leading-snug">${item.yi}</p>
+          </div>
+
+          <div class="bg-[#f8efee] rounded-2xl p-2.5 border border-[#ebd5d3]">
+            <div class="flex items-center gap-1.5 font-bold text-[#b8332a] mb-1">
+              <span class="w-5 h-5 rounded-full bg-[#b8332a] text-white text-[11px] flex items-center justify-center font-serif-tc">忌</span>
+              <span>今日忌</span>
+            </div>
+            <p class="text-[#3d3833] leading-snug">${item.ji}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 渲染當前日曆畫面
+     */
+    function renderCurrentDay(withPrevAnim = false) {
+      const item = ALL_DAYS[currentIdx];
+      const nextItem = ALL_DAYS[Math.min(currentIdx + 1, ALL_DAYS.length - 1)];
+
+      const activeCard = document.getElementById('activeCard');
+      activeCard.classList.remove('anim-tear-off', 'anim-prev-in');
+      void activeCard.offsetWidth;
+
+      if (withPrevAnim) {
+        activeCard.classList.add('anim-prev-in');
+      }
+
+      document.getElementById('activeCardContent').innerHTML = buildCardHTML(item);
+      document.getElementById('underCardContent').innerHTML = buildCardHTML(nextItem);
+
+      document.getElementById('datePicker').value = item.dateStr;
+      document.getElementById('btnPrevDay').disabled = (currentIdx === 0);
+      document.getElementById('btnNextDay').disabled = (currentIdx === ALL_DAYS.length - 1);
+
+      const isFav = favorites.includes(item.dateStr);
+      document.getElementById('favHeartIcon').textContent = isFav ? '❤️' : '🤍';
+      document.getElementById('favBtnText').textContent = isFav ? '已收藏' : '收藏語錄';
+    }
+
+    /**
+     * 撕下這頁 / 下一天（帶真實紙張撕落動畫）
+     */
+    function nextDay(animate = true) {
+      if (isAnimating || currentIdx >= ALL_DAYS.length - 1) return;
+
+      if (!animate) {
+        currentIdx++;
+        renderCurrentDay(false);
+        return;
+      }
+
+      isAnimating = true;
+      const activeCard = document.getElementById('activeCard');
+      activeCard.classList.remove('anim-prev-in');
+      activeCard.classList.add('anim-tear-off');
+
+      setTimeout(() => {
+        currentIdx++;
+        renderCurrentDay(false);
+        isAnimating = false;
+      }, 390);
+    }
+
+    /**
+     * 上一天
+     */
+    function prevDay() {
+      if (isAnimating || currentIdx <= 0) return;
+      currentIdx--;
+      renderCurrentDay(true);
+    }
+
+    /**
+     * 回到今天
+     */
+    function jumpToToday() {
+      if (isAnimating) return;
+      const sysTodayStr = formatDateStr(new Date());
+      if (DATE_INDEX_MAP[sysTodayStr] !== undefined) {
+        currentIdx = DATE_INDEX_MAP[sysTodayStr];
+        showToast(`已回到今天 (${sysTodayStr})`);
+      } else {
+        currentIdx = 0;
+        showToast('已回到起始日 (2026/12/09)');
+      }
+      renderCurrentDay(true);
+    }
+
+    /**
+     * 隨機抽嗆
+     */
+    function jumpToRandom() {
+      if (isAnimating) return;
+      let rand = Math.floor(Math.random() * ALL_DAYS.length);
+      if (rand === currentIdx && ALL_DAYS.length > 1) {
+        rand = (rand + 1) % ALL_DAYS.length;
+      }
+      isAnimating = true;
+      const activeCard = document.getElementById('activeCard');
+      activeCard.classList.add('anim-tear-off');
+      setTimeout(() => {
+        currentIdx = rand;
+        renderCurrentDay(false);
+        isAnimating = false;
+      }, 360);
+    }
+
+    /**
+     * 透過日期選擇器跳轉
+     */
+    function handleDateInput(val) {
+      if (!val) return;
+      if (DATE_INDEX_MAP[val] !== undefined) {
+        currentIdx = DATE_INDEX_MAP[val];
+        renderCurrentDay(true);
+      } else {
+        showToast('請選擇 2026/12/09 至 2027/12/31 之間的日期');
+        document.getElementById('datePicker').value = ALL_DAYS[currentIdx].dateStr;
+      }
+    }
+
+    /**
+     * 切換「手撕日曆」與「月曆總覽」視圖
+     */
+    function switchView(view) {
+      const dailyView = document.getElementById('dailyView');
+      const monthView = document.getElementById('monthView');
+      const btnDaily = document.getElementById('btnViewDaily');
+      const btnMonth = document.getElementById('btnViewMonth');
+
+      if (view === 'daily') {
+        dailyView.classList.remove('hidden');
+        monthView.classList.add('hidden');
+        btnDaily.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-[#262320] text-[#fcf9f2] shadow-sm';
+        btnMonth.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-[#5c554d] hover:text-[#262320]';
+      } else {
+        dailyView.classList.add('hidden');
+        monthView.classList.remove('hidden');
+        btnMonth.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-[#262320] text-[#fcf9f2] shadow-sm';
+        btnDaily.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-[#5c554d] hover:text-[#262320]';
+
+        const curItem = ALL_DAYS[currentIdx];
+        const mIdx = MONTHS_LIST.findIndex(m => m.year === curItem.year && m.month === curItem.month);
+        if (mIdx !== -1) currentMonthViewIndex = mIdx;
+        renderMonthGrid();
+      }
+    }
+
+    /**
+     * 初始化月曆下拉選單並渲染月曆格子
+     */
+    function initMonthSelect() {
+      const sel = document.getElementById('monthSelect');
+      sel.innerHTML = MONTHS_LIST.map((m, i) =>
+        `<option value="${i}">${m.year} 年 ${m.month} 月</option>`
+      ).join('');
+    }
+
+    function changeMonth(delta) {
+      const next = currentMonthViewIndex + delta;
+      if (next >= 0 && next < MONTHS_LIST.length) {
+        currentMonthViewIndex = next;
+        renderMonthGrid();
+      }
+    }
+
+    function selectMonthIndex(idx) {
+      currentMonthViewIndex = idx;
+      renderMonthGrid();
+    }
+
+    function renderMonthGrid() {
+      const { year, month } = MONTHS_LIST[currentMonthViewIndex];
+      document.getElementById('monthTitle').textContent = `${year} 年 ${month} 月`;
+      document.getElementById('monthSelect').value = currentMonthViewIndex;
+      document.getElementById('btnPrevMonth').disabled = (currentMonthViewIndex === 0);
+      document.getElementById('btnNextMonth').disabled = (currentMonthViewIndex === MONTHS_LIST.length - 1);
+
+      const firstDayDow = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const grid = document.getElementById('monthGrid');
+      const selectedDateStr = ALL_DAYS[currentIdx].dateStr;
+
+      const sysTodayStr = formatDateStr(new Date());
+      const todayTarget = DATE_INDEX_MAP[sysTodayStr] !== undefined ? sysTodayStr : START_DATE_STR;
+
+      let html = '';
+
+      for (let i = 0; i < firstDayDow; i++) {
+        html += `<div class="h-16 sm:h-24 rounded-2xl bg-transparent"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayIdx = DATE_INDEX_MAP[dStr];
+
+        if (dayIdx === undefined) {
+          html += `
+            <div class="h-16 sm:h-24 rounded-2xl bg-[#ede6d8]/60 border border-[#dfd7c8] p-1.5 sm:p-2 flex flex-col justify-between opacity-45 select-none">
+              <span class="text-xs sm:text-sm font-bold text-[#8c8379]">${d}</span>
+              <span class="text-[10px] text-[#8c8379] hidden sm:inline">已過期</span>
+            </div>
+          `;
+        } else {
+          const item = ALL_DAYS[dayIdx];
+          const isToday = dStr === todayTarget;
+          const isSelected = dStr === selectedDateStr;
+          const isFav = favorites.includes(dStr);
+
+          let cellStyle = 'bg-white hover:bg-[#f7f1e5] border-[#dfd7c8] cursor-pointer';
+          if (isSelected) {
+            cellStyle = 'bg-[#f8e9e8] border-2 border-[#b8332a] cursor-pointer shadow-xs';
+          }
+
+          const numColor = (item.isWeekend || item.isSpecial) ? 'text-[#b8332a]' : 'text-[#262320]';
+
+          html += `
+            <div onclick="openDayFromMonth(${dayIdx})" class="h-16 sm:h-24 rounded-2xl border p-1.5 sm:p-2 flex flex-col justify-between transition ${cellStyle}">
+              <div class="flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-serif-tc font-bold ${numColor}">${d}</span>
+                <div class="flex items-center gap-1">
+                  ${isFav ? '<span class="text-[10px]">❤️</span>' : ''}
+                  ${isToday ? '<span class="px-1.5 py-0.2 rounded bg-[#b8332a] text-white text-[9px] font-bold">今</span>' : ''}
+                </div>
+              </div>
+              <p class="text-[10px] sm:text-[11px] text-[#5c554d] line-clamp-2 leading-tight">
+                ${item.quote}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function openDayFromMonth(idx) {
+      currentIdx = idx;
+      switchView('daily');
+      renderCurrentDay(true);
+    }
+
+    /**
+     * 收藏功能
+     */
+    function toggleCurrentFavorite() {
+      const item = ALL_DAYS[currentIdx];
+      const pos = favorites.indexOf(item.dateStr);
+      if (pos === -1) {
+        favorites.push(item.dateStr);
+        showToast('已收入陰陽怪氣收藏冊 ❤️');
+      } else {
+        favorites.splice(pos, 1);
+        showToast('已從收藏冊移除');
+      }
+      saveFavorites();
+      renderCurrentDay(false);
+    }
+
+    function openFavModal() {
+      const modal = document.getElementById('favModal');
+      const container = document.getElementById('favListContainer');
+      modal.classList.remove('hidden');
+
+      if (favorites.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-[#7a7269]">
+            <p class="text-base font-medium mb-1">目前還沒有收藏任何高級黑語錄</p>
+            <p class="text-xs">看到哪位同事的日常寫照，按「收藏語錄」存下來隨時回味！</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...favorites].sort();
+      container.innerHTML = sorted.map(dStr => {
+        const idx = DATE_INDEX_MAP[dStr];
+        const item = ALL_DAYS[idx];
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-[#e0d7c6] hover:border-[#b8332a] transition flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-xs text-[#6e675f]">
+              <span class="font-bold text-[#b8332a]">${item.dateStr} (${item.weekdayZh})</span>
+              <div class="flex items-center gap-2">
+                <button onclick="jumpFromModal(${idx}, 'favModal')" class="px-2 py-0.5 rounded-lg bg-[#262320] text-white text-[11px]">翻到此頁</button>
+                <button onclick="removeFavByDate('${dStr}')" class="text-[#8c8379] hover:text-[#b8332a]">移除</button>
+              </div>
+            </div>
+            <p class="font-serif-tc font-bold text-sm text-[#262320]">「${item.quote}」</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeFavByDate(dStr) {
+      favorites = favorites.filter(d => d !== dStr);
+      saveFavorites();
+      renderCurrentDay(false);
+      openFavModal();
+    }
+
+    function closeFavModal() {
+      document.getElementById('favModal').classList.add('hidden');
+    }
+
+    /**
+     * 搜尋幹話功能
+     */
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const input = document.getElementById('searchInput');
+      input.focus();
+      renderSearchResults(input.value);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function renderSearchResults(keyword) {
+      const container = document.getElementById('searchResults');
+      const kw = keyword.trim().toLowerCase();
+
+      const matches = kw
+        ? ALL_DAYS.filter(d =>
+            d.quote.toLowerCase().includes(kw) ||
+            d.tag.toLowerCase().includes(kw) ||
+            d.dateStr.includes(kw)
+          )
+        : ALL_DAYS.slice(0, 20);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-[#7a7269]">找不到包含「${keyword}」的毒舌語錄，換個痛點關鍵字試試！</div>`;
+        return;
+      }
+
+      const headerNote = kw
+        ? `<div class="text-xs text-[#6e675f] mb-1">共找到 ${matches.length} 則相關毒舌語錄：</div>`
+        : `<div class="text-xs text-[#6e675f] mb-1">輸入關鍵字搜尋全年度 388 則毒舌語錄（目前顯示前 20 則）：</div>`;
+
+      container.innerHTML = headerNote + matches.slice(0, 60).map(item => `
+        <div onclick="jumpFromModal(${item.index}, 'searchModal')" class="p-3 rounded-2xl bg-white hover:bg-[#f7f1e5] border border-[#e0d7c6] cursor-pointer transition">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-[#b8332a]">${item.dateStr} · ${item.weekdayZh}</span>
+            <span class="text-[11px] text-[#7a7269]">${item.tag}</span>
+          </div>
+          <p class="font-serif-tc font-bold text-sm text-[#262320]">「${item.quote}」</p>
+        </div>
+      `).join('');
+    }
+
+    function jumpFromModal(idx, modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      switchView('daily');
+      currentIdx = idx;
+      renderCurrentDay(true);
+    }
+
+    /**
+     * 複製幹話文字
+     */
+    function copyCurrentQuote() {
+      const item = ALL_DAYS[currentIdx];
+      const text = `📅 ${item.year}/${String(item.month).padStart(2, '0')}/${String(item.day).padStart(2, '0')} (${item.weekdayZh})\n「${item.quote}」\n🟢 宜：${item.yi}\n🔴 忌：${item.ji}\n—— 每日酸度爆表手撕日曆`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製今日高級黑語錄，快去群組陰陽怪氣！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * 下載當日日曆為高質感 PNG 圖卡
+     */
+    function downloadCalendarCard() {
+      const item = ALL_DAYS[currentIdx];
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const W = 720;
+      const H = 960;
+      canvas.width = W;
+      canvas.height = H;
+
+      // 背景紙張底色
+      ctx.fillStyle = '#fcf9f2';
+      ctx.fillRect(0, 0, W, H);
+
+      // 頂部紅色裝訂頭
+      ctx.fillStyle = '#b8332a';
+      ctx.fillRect(0, 0, W, 64);
+
+      ctx.fillStyle = '#fcf9f2';
+      ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('每日酸度爆表手撕日曆 · 職場演戲與審美災難觀察日記', W / 2, 40);
+
+      // 頂部年月與天數
+      ctx.fillStyle = '#262320';
+      ctx.font = 'bold 30px "Noto Serif TC", serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${item.year} 年 ${item.month} 月`, 54, 130);
+
+      ctx.fillStyle = '#6e675f';
+      ctx.font = '22px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`第 ${item.dayNumber} / ${ALL_DAYS.length} 天`, W - 54, 130);
+
+      // 分隔線
+      ctx.strokeStyle = '#e0d7c6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(54, 158);
+      ctx.lineTo(W - 54, 158);
+      ctx.stroke();
+
+      // 右上復古印章
+      ctx.save();
+      ctx.translate(W - 115, 215);
+      ctx.rotate(-8 * Math.PI / 180);
+      ctx.strokeStyle = '#b8332a';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-55, -20, 110, 40);
+      ctx.fillStyle = '#b8332a';
+      ctx.font = 'bold 20px "Noto Serif TC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('酸度爆表', 0, 7);
+      ctx.restore();
+
+      // 超大日期數字
+      const accent = (item.isWeekend || item.isSpecial) ? '#b8332a' : '#262320';
+      ctx.fillStyle = accent;
+      ctx.font = '900 180px "Noto Serif TC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(item.day).padStart(2, '0'), W / 2, 345);
+
+      // 星期與標籤
+      ctx.font = 'bold 32px "Noto Serif TC", serif';
+      ctx.fillText(`${item.weekdayZh} · ${item.tag}`, W / 2, 405);
+
+      // 下分隔線
+      ctx.beginPath();
+      ctx.moveTo(54, 438);
+      ctx.lineTo(W - 54, 438);
+      ctx.stroke();
+
+      // 毒舌幹話主文（自動換行）
+      ctx.fillStyle = '#262320';
+      ctx.font = 'bold 36px "Noto Serif TC", serif';
+      ctx.textAlign = 'left';
+      const fullQuote = `「${item.quote}」`;
+      wrapText(ctx, fullQuote, 54, 515, W - 108, 54);
+
+      // 底部宜忌框
+      ctx.fillStyle = '#f4eee2';
+      roundRect(ctx, 54, 745, (W - 128) / 2, 130, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#f8efee';
+      roundRect(ctx, 54 + (W - 128) / 2 + 20, 745, (W - 128) / 2, 130, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#2f6f4e';
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      ctx.fillText('🟢 今日宜', 76, 788);
+      ctx.fillStyle = '#262320';
+      ctx.font = '22px "Noto Sans TC", sans-serif';
+      wrapText(ctx, item.yi, 76, 825, (W - 128) / 2 - 44, 30);
+
+      const rightBoxX = 54 + (W - 128) / 2 + 42;
+      ctx.fillStyle = '#b8332a';
+      ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+      ctx.fillText('🔴 今日忌', rightBoxX, 788);
+      ctx.fillStyle = '#262320';
+      ctx.font = '22px "Noto Sans TC", sans-serif';
+      wrapText(ctx, item.ji, rightBoxX, 825, (W - 128) / 2 - 44, 30);
+
+      // 頁尾浮水印
+      ctx.fillStyle = '#8c8379';
+      ctx.font = '18px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('2026/12/09 — 2027/12/31 每日酸度爆表手撕日曆', W / 2, 922);
+
+      // 觸發下載
+      const link = document.createElement('a');
+      link.download = `每日酸度爆表_${item.dateStr}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`已下載 ${item.dateStr} 酸度爆表圖卡！`);
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < text.length; i++) {
+        const testLine = line + text[i];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+          ctx.fillText(line, x, curY);
+          line = text[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, curY);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    /**
+     * Toast 提示訊息
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // 鍵盤左右方向鍵翻頁監聽
+    document.addEventListener('keydown', (e) => {
+      const searchOpen = !document.getElementById('searchModal').classList.contains('hidden');
+      const favOpen = !document.getElementById('favModal').classList.contains('hidden');
+      if (searchOpen || favOpen) {
+        if (e.key === 'Escape') {
+          closeSearchModal();
+          closeFavModal();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        nextDay(true);
+      } else if (e.key === 'ArrowLeft') {
+        prevDay();
+      }
+    });
+
+    // 啟動初始化
+    initCalendarData();
+    loadFavorites();
+    initMonthSelect();
+    renderCurrentDay(false);
+  </script>
+</body>
+</html>
